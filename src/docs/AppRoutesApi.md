@@ -13,11 +13,13 @@ Method | HTTP request | Description
 [**list_app_route_settings**](AppRoutesApi.md#list_app_route_settings) | **GET** /app-routes/{id}/settings | List app route settings
 [**list_app_routes**](AppRoutesApi.md#list_app_routes) | **GET** /app-routes | List app routes
 [**list_effective_app_route_settings**](AppRoutesApi.md#list_effective_app_route_settings) | **GET** /app-routes/{id}/effective-settings | List effective app route settings
+[**list_uptime_checks**](AppRoutesApi.md#list_uptime_checks) | **GET** /uptime-checks | List uptime checks
 [**replace_app_environment_route_settings**](AppRoutesApi.md#replace_app_environment_route_settings) | **PUT** /app-environments/route-settings/{id} | Replace app environment default route settings
 [**replace_app_route_settings**](AppRoutesApi.md#replace_app_route_settings) | **PUT** /app-routes/{id}/settings | Replace app route settings
 [**retry_app_route_certificate**](AppRoutesApi.md#retry_app_route_certificate) | **POST** /app-routes/{id}/actions/retry-certificate | Retry app route certificate
 [**set_app_route_setting**](AppRoutesApi.md#set_app_route_setting) | **PUT** /app-routes/{id}/settings/{name} | Set app route setting
 [**update_app_route**](AppRoutesApi.md#update_app_route) | **PUT** /app-routes/{id} | Update app route
+[**update_app_route_uptime_check**](AppRoutesApi.md#update_app_route_uptime_check) | **PUT** /app-routes/{id}/uptime-check | Update the uptime check of a domain
 
 
 # **bulk_operate_app_routes**
@@ -754,6 +756,89 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **list_uptime_checks**
+> UptimeCheckOverview list_uptime_checks(org_id=org_id, project_ids=project_ids)
+
+List uptime checks
+
+Returns the uptime checks of the custom domains in the app environments the caller can view, with the organization's usage of its included checks. Needs organization-wide view access, so members limited to some projects are refused.
+
+### Example
+
+* Api Key Authentication (apiKeyHeader):
+
+```python
+import wodby
+from wodby.models.uptime_check_overview import UptimeCheckOverview
+from wodby.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wodby.Configuration(
+    host = "/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiKeyHeader
+configuration.api_key['apiKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiKeyHeader'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with wodby.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wodby.AppRoutesApi(api_client)
+    org_id = 56 # int | Optional for API-key requests; defaults to the API key's organization. If provided, it must match the key's organization. (optional)
+    project_ids = 'project_ids_example' # str | Comma-separated project ids (optional)
+
+    try:
+        # List uptime checks
+        api_response = api_instance.list_uptime_checks(org_id=org_id, project_ids=project_ids)
+        print("The response of AppRoutesApi->list_uptime_checks:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AppRoutesApi->list_uptime_checks: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **int**| Optional for API-key requests; defaults to the API key&#39;s organization. If provided, it must match the key&#39;s organization. | [optional] 
+ **project_ids** | **str**| Comma-separated project ids | [optional] 
+
+### Return type
+
+[**UptimeCheckOverview**](UptimeCheckOverview.md)
+
+### Authorization
+
+[apiKeyHeader](../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Uptime checks |  -  |
+**4XX** | Error response |  -  |
+**0** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **replace_app_environment_route_settings**
 > List[AppRouteSetting] replace_app_environment_route_settings(id, app_route_settings_input)
 
@@ -1150,6 +1235,90 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**|  | 
  **update_app_route_input** | [**UpdateAppRouteInput**](UpdateAppRouteInput.md)|  | 
+
+### Return type
+
+[**AppRoute**](AppRoute.md)
+
+### Authorization
+
+[apiKeyHeader](../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Updated app route |  -  |
+**4XX** | Error response |  -  |
+**0** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_app_route_uptime_check**
+> AppRoute update_app_route_uptime_check(id, app_route_uptime_check_input)
+
+Update the uptime check of a domain
+
+Changes the uptime check of the route's domain. A domain has one check, so this applies to all of its routes, and omitted fields keep their value. Turning a check on requires a paid plan and one of the organization's included checks. Wodby-managed routes, wildcard domains and routes behind App Access have no uptime check.
+
+### Example
+
+* Api Key Authentication (apiKeyHeader):
+
+```python
+import wodby
+from wodby.models.app_route import AppRoute
+from wodby.models.app_route_uptime_check_input import AppRouteUptimeCheckInput
+from wodby.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wodby.Configuration(
+    host = "/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiKeyHeader
+configuration.api_key['apiKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiKeyHeader'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with wodby.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wodby.AppRoutesApi(api_client)
+    id = 56 # int | 
+    app_route_uptime_check_input = wodby.AppRouteUptimeCheckInput() # AppRouteUptimeCheckInput | 
+
+    try:
+        # Update the uptime check of a domain
+        api_response = api_instance.update_app_route_uptime_check(id, app_route_uptime_check_input)
+        print("The response of AppRoutesApi->update_app_route_uptime_check:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AppRoutesApi->update_app_route_uptime_check: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**|  | 
+ **app_route_uptime_check_input** | [**AppRouteUptimeCheckInput**](AppRouteUptimeCheckInput.md)|  | 
 
 ### Return type
 

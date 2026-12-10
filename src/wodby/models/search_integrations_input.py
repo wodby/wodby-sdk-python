@@ -45,8 +45,8 @@ class SearchIntegrationsInput(BaseModel):
             return value
 
         for i in value:
-            if i not in set(['GIT', 'STORAGE', 'KUBERNETES', 'DB', 'VARIABLE', 'REGISTRY', 'NFS', 'CI', 'SMTP', 'APPLICATION_ACCESS', 'VPN']):
-                raise ValueError("each list item must be one of ('GIT', 'STORAGE', 'KUBERNETES', 'DB', 'VARIABLE', 'REGISTRY', 'NFS', 'CI', 'SMTP', 'APPLICATION_ACCESS', 'VPN')")
+            if i not in set(['GIT', 'STORAGE', 'KUBERNETES', 'DB', 'VARIABLE', 'REGISTRY', 'NFS', 'CI', 'SMTP', 'APPLICATION_ACCESS', 'VPN', 'SECRET_STORE']):
+                raise ValueError("each list item must be one of ('GIT', 'STORAGE', 'KUBERNETES', 'DB', 'VARIABLE', 'REGISTRY', 'NFS', 'CI', 'SMTP', 'APPLICATION_ACCESS', 'VPN', 'SECRET_STORE')")
         return value
 
     @field_validator('statuses')

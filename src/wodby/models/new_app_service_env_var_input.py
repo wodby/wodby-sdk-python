@@ -20,21 +20,23 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from wodby.models.secret_store_ref_input import SecretStoreRefInput
 from typing import Optional, Set
 from typing_extensions import Self
 
 class NewAppServiceEnvVarInput(BaseModel):
     """
-    NewAppServiceEnvVarInput
+    Pass either value or secretStoreRef.
     """ # noqa: E501
     workload: Optional[StrictStr] = None
     container: Optional[StrictStr] = None
     name: StrictStr
-    value: Annotated[str, Field(min_length=1, strict=True)]
+    value: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     secret: StrictBool
     runtime: Optional[StrictBool] = None
     build: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["workload", "container", "name", "value", "secret", "runtime", "build"]
+    secret_store_ref: Optional[SecretStoreRefInput] = Field(default=None, alias="secretStoreRef")
+    __properties: ClassVar[List[str]] = ["workload", "container", "name", "value", "secret", "runtime", "build", "secretStoreRef"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -75,6 +77,9 @@ class NewAppServiceEnvVarInput(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of secret_store_ref
+        if self.secret_store_ref:
+            _dict['secretStoreRef'] = self.secret_store_ref.to_dict()
         # set to None if workload (nullable) is None
         # and model_fields_set contains the field
         if self.workload is None and "workload" in self.model_fields_set:
@@ -85,6 +90,11 @@ class NewAppServiceEnvVarInput(BaseModel):
         if self.container is None and "container" in self.model_fields_set:
             _dict['container'] = None
 
+        # set to None if value (nullable) is None
+        # and model_fields_set contains the field
+        if self.value is None and "value" in self.model_fields_set:
+            _dict['value'] = None
+
         # set to None if runtime (nullable) is None
         # and model_fields_set contains the field
         if self.runtime is None and "runtime" in self.model_fields_set:
@@ -94,6 +104,11 @@ class NewAppServiceEnvVarInput(BaseModel):
         # and model_fields_set contains the field
         if self.build is None and "build" in self.model_fields_set:
             _dict['build'] = None
+
+        # set to None if secret_store_ref (nullable) is None
+        # and model_fields_set contains the field
+        if self.secret_store_ref is None and "secret_store_ref" in self.model_fields_set:
+            _dict['secretStoreRef'] = None
 
         return _dict
 
@@ -113,7 +128,8 @@ class NewAppServiceEnvVarInput(BaseModel):
             "value": obj.get("value"),
             "secret": obj.get("secret"),
             "runtime": obj.get("runtime"),
-            "build": obj.get("build")
+            "build": obj.get("build"),
+            "secretStoreRef": SecretStoreRefInput.from_dict(obj["secretStoreRef"]) if obj.get("secretStoreRef") is not None else None
         })
         return _obj
 

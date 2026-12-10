@@ -33,6 +33,7 @@ Name | Type | Description | Notes
 **maintenance_mode_active** | **bool** |  | 
 **configuration_ready** | **bool** |  | 
 **configuration_issues** | [**List[AppServiceConfigurationIssue]**](AppServiceConfigurationIssue.md) |  | 
+**stack_rollout_deadline** | **datetime** | When the upgrade window deploys stack upgrade changes that still wait under the next_deployment rollout. Absent when nothing waits. | [optional] 
 **settings** | [**AppEnvironmentSettings**](AppEnvironmentSettings.md) |  | [optional] 
 **preview** | [**AppEnvironmentPreview**](AppEnvironmentPreview.md) |  | [optional] 
 **permissions** | [**AppEnvironmentPermissions**](AppEnvironmentPermissions.md) |  | [optional] 

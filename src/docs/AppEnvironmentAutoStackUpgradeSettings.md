@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 **enabled** | **bool** |  | 
 **upgrade_settings** | [**AppEnvironmentStackUpgradeSettings**](AppEnvironmentStackUpgradeSettings.md) |  | [optional] 
 **time_window** | [**AutomationTimeWindow**](AutomationTimeWindow.md) |  | [optional] 
+**rollout** | [**AppStackAutoUpgradeRollout**](AppStackAutoUpgradeRollout.md) |  | 
+**max_deferral_days** | **int** | With the next_deployment rollout, how many days changes may wait for a deployment before the upgrade window deploys them. | 
+**rebuild** | **bool** | Whether services whose build inputs changed are built before they are deployed. When false, they keep their last deployed image until their next build, unless the upgrade moved them to another runtime version. | 
 
 ## Example
 

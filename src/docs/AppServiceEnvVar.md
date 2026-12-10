@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **name** | **str** |  | 
 **value** | **str** |  | 
 **value_secret_id** | **int** |  | [optional] 
+**secret_store_ref** | [**SecretStoreRef**](SecretStoreRef.md) |  | [optional] 
 **runtime** | **bool** |  | 
 **build** | **bool** |  | 
 **env_type** | **str** |  | [optional] 

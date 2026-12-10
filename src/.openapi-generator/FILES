@@ -60,6 +60,8 @@ docs/AppEnvironmentMigrationOperationResult.md
 docs/AppEnvironmentMigrationVolumeInput.md
 docs/AppEnvironmentPermissions.md
 docs/AppEnvironmentPreview.md
+docs/AppEnvironmentSecretStore.md
+docs/AppEnvironmentSecretStoreInput.md
 docs/AppEnvironmentSettings.md
 docs/AppEnvironmentSettingsInput.md
 docs/AppEnvironmentStackReconciliationInput.md
@@ -87,6 +89,8 @@ docs/AppRouteSettingName.md
 docs/AppRouteSettingSource.md
 docs/AppRouteSettingsInput.md
 docs/AppRouteTLSInput.md
+docs/AppRouteUptimeCheck.md
+docs/AppRouteUptimeCheckInput.md
 docs/AppRoutesApi.md
 docs/AppService.md
 docs/AppServiceAnnotation.md
@@ -135,6 +139,7 @@ docs/AppServiceWorkspaceMount.md
 docs/AppServicesApi.md
 docs/AppSettings.md
 docs/AppSettingsInput.md
+docs/AppStackAutoUpgradeRollout.md
 docs/AppVulnerabilityIgnore.md
 docs/AppVulnerabilityIgnoreInput.md
 docs/AppsApi.md
@@ -365,6 +370,8 @@ docs/ResourcesInput.md
 docs/ScalabilityInput.md
 docs/ScaleClusterInput.md
 docs/SearchIntegrationsInput.md
+docs/SecretStoreRef.md
+docs/SecretStoreRefInput.md
 docs/Service.md
 docs/ServiceAutoBaseRevisionUpdateSettings.md
 docs/ServiceAutoBaseRevisionUpdateSettingsInput.md
@@ -495,6 +502,8 @@ docs/UpdateStackServiceTokenInput.md
 docs/UpdateStackTokenInput.md
 docs/UpdateTitleRequest.md
 docs/UpgradeIntegrationProviderRevisionInput.md
+docs/UptimeCheck.md
+docs/UptimeCheckOverview.md
 docs/User.md
 docs/UserApi.md
 docs/ValidateAppAccessHostnameInput.md
@@ -518,6 +527,15 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_app_environment_secret_store.py
+test/test_app_environment_secret_store_input.py
+test/test_app_route_uptime_check.py
+test/test_app_route_uptime_check_input.py
+test/test_app_stack_auto_upgrade_rollout.py
+test/test_secret_store_ref.py
+test/test_secret_store_ref_input.py
+test/test_uptime_check.py
+test/test_uptime_check_overview.py
 tox.ini
 wodby/__init__.py
 wodby/api/__init__.py
@@ -612,6 +630,8 @@ wodby/models/app_environment_migration_operation_result.py
 wodby/models/app_environment_migration_volume_input.py
 wodby/models/app_environment_permissions.py
 wodby/models/app_environment_preview.py
+wodby/models/app_environment_secret_store.py
+wodby/models/app_environment_secret_store_input.py
 wodby/models/app_environment_settings.py
 wodby/models/app_environment_settings_input.py
 wodby/models/app_environment_stack_reconciliation_input.py
@@ -637,6 +657,8 @@ wodby/models/app_route_setting_name.py
 wodby/models/app_route_setting_source.py
 wodby/models/app_route_settings_input.py
 wodby/models/app_route_tls_input.py
+wodby/models/app_route_uptime_check.py
+wodby/models/app_route_uptime_check_input.py
 wodby/models/app_service.py
 wodby/models/app_service_annotation.py
 wodby/models/app_service_annotation_source.py
@@ -683,6 +705,7 @@ wodby/models/app_service_volume_storage_class_state.py
 wodby/models/app_service_workspace_mount.py
 wodby/models/app_settings.py
 wodby/models/app_settings_input.py
+wodby/models/app_stack_auto_upgrade_rollout.py
 wodby/models/app_vulnerability_ignore.py
 wodby/models/app_vulnerability_ignore_input.py
 wodby/models/automation_time_window.py
@@ -895,6 +918,8 @@ wodby/models/resources_input.py
 wodby/models/scalability_input.py
 wodby/models/scale_cluster_input.py
 wodby/models/search_integrations_input.py
+wodby/models/secret_store_ref.py
+wodby/models/secret_store_ref_input.py
 wodby/models/service.py
 wodby/models/service_auto_base_revision_update_settings.py
 wodby/models/service_auto_base_revision_update_settings_input.py
@@ -1018,6 +1043,8 @@ wodby/models/update_stack_service_token_input.py
 wodby/models/update_stack_token_input.py
 wodby/models/update_title_request.py
 wodby/models/upgrade_integration_provider_revision_input.py
+wodby/models/uptime_check.py
+wodby/models/uptime_check_overview.py
 wodby/models/url_response.py
 wodby/models/user.py
 wodby/models/validate_app_access_hostname_input.py

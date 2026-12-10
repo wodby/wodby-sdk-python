@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from wodby.models.app_environment_stack_upgrade_settings import AppEnvironmentStackUpgradeSettings
+from wodby.models.app_stack_auto_upgrade_rollout import AppStackAutoUpgradeRollout
 from wodby.models.automation_time_window import AutomationTimeWindow
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,7 +32,10 @@ class AppEnvironmentAutoStackUpgradeSettings(BaseModel):
     enabled: StrictBool
     upgrade_settings: Optional[AppEnvironmentStackUpgradeSettings] = Field(default=None, alias="upgradeSettings")
     time_window: Optional[AutomationTimeWindow] = Field(default=None, alias="timeWindow")
-    __properties: ClassVar[List[str]] = ["enabled", "upgradeSettings", "timeWindow"]
+    rollout: AppStackAutoUpgradeRollout
+    max_deferral_days: StrictInt = Field(description="With the next_deployment rollout, how many days changes may wait for a deployment before the upgrade window deploys them.", alias="maxDeferralDays")
+    rebuild: StrictBool = Field(description="Whether services whose build inputs changed are built before they are deployed. When false, they keep their last deployed image until their next build, unless the upgrade moved them to another runtime version.")
+    __properties: ClassVar[List[str]] = ["enabled", "upgradeSettings", "timeWindow", "rollout", "maxDeferralDays", "rebuild"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,7 +96,10 @@ class AppEnvironmentAutoStackUpgradeSettings(BaseModel):
         _obj = cls.model_validate({
             "enabled": obj.get("enabled"),
             "upgradeSettings": AppEnvironmentStackUpgradeSettings.from_dict(obj["upgradeSettings"]) if obj.get("upgradeSettings") is not None else None,
-            "timeWindow": AutomationTimeWindow.from_dict(obj["timeWindow"]) if obj.get("timeWindow") is not None else None
+            "timeWindow": AutomationTimeWindow.from_dict(obj["timeWindow"]) if obj.get("timeWindow") is not None else None,
+            "rollout": obj.get("rollout"),
+            "maxDeferralDays": obj.get("maxDeferralDays"),
+            "rebuild": obj.get("rebuild")
         })
         return _obj
 

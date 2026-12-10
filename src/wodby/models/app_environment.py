@@ -63,13 +63,14 @@ class AppEnvironment(BaseModel):
     maintenance_mode_active: StrictBool = Field(alias="maintenanceModeActive")
     configuration_ready: StrictBool = Field(alias="configurationReady")
     configuration_issues: List[AppServiceConfigurationIssue] = Field(alias="configurationIssues")
+    stack_rollout_deadline: Optional[datetime] = Field(default=None, description="When the upgrade window deploys stack upgrade changes that still wait under the next_deployment rollout. Absent when nothing waits.", alias="stackRolloutDeadline")
     settings: Optional[AppEnvironmentSettings] = None
     preview: Optional[AppEnvironmentPreview] = None
     permissions: Optional[AppEnvironmentPermissions] = None
     health: AppEnvironmentHealth
     created_at: datetime = Field(alias="createdAt")
     updated_at: datetime = Field(alias="updatedAt")
-    __properties: ClassVar[List[str]] = ["executionMode", "workspace", "id", "name", "title", "environmentType", "status", "outdated", "mainDomain", "mainDomainBasicAuth", "dnsTarget", "mainRouteCert", "appId", "clusterId", "stackId", "stackRevId", "stackName", "stackTitle", "stackIcon", "stackRevNumber", "stackVersion", "access", "routingMode", "routingPending", "maintenanceMode", "maintenanceModeActive", "configurationReady", "configurationIssues", "settings", "preview", "permissions", "health", "createdAt", "updatedAt"]
+    __properties: ClassVar[List[str]] = ["executionMode", "workspace", "id", "name", "title", "environmentType", "status", "outdated", "mainDomain", "mainDomainBasicAuth", "dnsTarget", "mainRouteCert", "appId", "clusterId", "stackId", "stackRevId", "stackName", "stackTitle", "stackIcon", "stackRevNumber", "stackVersion", "access", "routingMode", "routingPending", "maintenanceMode", "maintenanceModeActive", "configurationReady", "configurationIssues", "stackRolloutDeadline", "settings", "preview", "permissions", "health", "createdAt", "updatedAt"]
 
     @field_validator('execution_mode')
     def execution_mode_validate_enum(cls, value):
@@ -220,6 +221,7 @@ class AppEnvironment(BaseModel):
             "maintenanceModeActive": obj.get("maintenanceModeActive"),
             "configurationReady": obj.get("configurationReady"),
             "configurationIssues": [AppServiceConfigurationIssue.from_dict(_item) for _item in obj["configurationIssues"]] if obj.get("configurationIssues") is not None else None,
+            "stackRolloutDeadline": obj.get("stackRolloutDeadline"),
             "settings": AppEnvironmentSettings.from_dict(obj["settings"]) if obj.get("settings") is not None else None,
             "preview": AppEnvironmentPreview.from_dict(obj["preview"]) if obj.get("preview") is not None else None,
             "permissions": AppEnvironmentPermissions.from_dict(obj["permissions"]) if obj.get("permissions") is not None else None,

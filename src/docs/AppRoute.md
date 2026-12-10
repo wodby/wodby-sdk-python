@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **attachment_status** | **str** |  | 
 **attachment_checked_at** | **datetime** |  | [optional] 
 **attachment_error** | **str** |  | [optional] 
+**uptime_check** | [**AppRouteUptimeCheck**](AppRouteUptimeCheck.md) | The uptime check of this route&#39;s domain, shared by all routes of the domain. Null when the domain can&#39;t be checked, which covers routes Wodby manages, wildcard domains and routes behind App Access. | [optional] 
 **disabled** | **bool** |  | 
 **main** | **bool** |  | 
 **primary** | **bool** |  | 

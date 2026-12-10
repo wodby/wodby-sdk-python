@@ -21,6 +21,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from wodby.models.app_service_env_var_source import AppServiceEnvVarSource
+from wodby.models.secret_store_ref import SecretStoreRef
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -35,12 +36,13 @@ class AppServiceEnvVar(BaseModel):
     name: StrictStr
     value: StrictStr
     value_secret_id: Optional[StrictInt] = Field(default=None, alias="valueSecretId")
+    secret_store_ref: Optional[SecretStoreRef] = Field(default=None, alias="secretStoreRef")
     runtime: StrictBool
     build: StrictBool
     env_type: Optional[StrictStr] = Field(default=None, alias="envType")
     source: Optional[AppServiceEnvVarSource] = None
     created_at: Optional[datetime] = Field(default=None, alias="createdAt")
-    __properties: ClassVar[List[str]] = ["id", "appServiceId", "workload", "container", "name", "value", "valueSecretId", "runtime", "build", "envType", "source", "createdAt"]
+    __properties: ClassVar[List[str]] = ["id", "appServiceId", "workload", "container", "name", "value", "valueSecretId", "secretStoreRef", "runtime", "build", "envType", "source", "createdAt"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,6 +83,9 @@ class AppServiceEnvVar(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of secret_store_ref
+        if self.secret_store_ref:
+            _dict['secretStoreRef'] = self.secret_store_ref.to_dict()
         # override the default output from pydantic by calling `to_dict()` of source
         if self.source:
             _dict['source'] = self.source.to_dict()
@@ -88,6 +93,11 @@ class AppServiceEnvVar(BaseModel):
         # and model_fields_set contains the field
         if self.value_secret_id is None and "value_secret_id" in self.model_fields_set:
             _dict['valueSecretId'] = None
+
+        # set to None if secret_store_ref (nullable) is None
+        # and model_fields_set contains the field
+        if self.secret_store_ref is None and "secret_store_ref" in self.model_fields_set:
+            _dict['secretStoreRef'] = None
 
         # set to None if env_type (nullable) is None
         # and model_fields_set contains the field
@@ -123,6 +133,7 @@ class AppServiceEnvVar(BaseModel):
             "name": obj.get("name"),
             "value": obj.get("value"),
             "valueSecretId": obj.get("valueSecretId"),
+            "secretStoreRef": SecretStoreRef.from_dict(obj["secretStoreRef"]) if obj.get("secretStoreRef") is not None else None,
             "runtime": obj.get("runtime"),
             "build": obj.get("build"),
             "envType": obj.get("envType"),

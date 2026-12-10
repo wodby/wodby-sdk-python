@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class AppRouteSettingName(str, Enum):
     """
-    AppRouteSettingName
+    ORIGIN_ACCESS is any (default) or cloudflare. It applies to the whole domain, so every path must use the same value. cloudflare makes the domain accept HTTPS only from Cloudflare with Authenticated Origin Pulls and requires HTTPS_REDIRECT true.
     """
 
     """
@@ -36,6 +36,7 @@ class AppRouteSettingName(str, Enum):
     BACKEND_REQUEST_TIMEOUT = 'BACKEND_REQUEST_TIMEOUT'
     RATE_LIMIT_PER_IP = 'RATE_LIMIT_PER_IP'
     RATE_LIMIT_TOTAL = 'RATE_LIMIT_TOTAL'
+    ORIGIN_ACCESS = 'ORIGIN_ACCESS'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

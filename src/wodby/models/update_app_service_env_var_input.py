@@ -20,18 +20,20 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from wodby.models.secret_store_ref_input import SecretStoreRefInput
 from typing import Optional, Set
 from typing_extensions import Self
 
 class UpdateAppServiceEnvVarInput(BaseModel):
     """
-    UpdateAppServiceEnvVarInput
+    Pass value to give the variable its own value, or secretStoreRef to make it read from the app environment's secret store, not both.
     """ # noqa: E501
     value: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     secret: StrictBool
     runtime: Optional[StrictBool] = None
     build: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["value", "secret", "runtime", "build"]
+    secret_store_ref: Optional[SecretStoreRefInput] = Field(default=None, alias="secretStoreRef")
+    __properties: ClassVar[List[str]] = ["value", "secret", "runtime", "build", "secretStoreRef"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -72,6 +74,9 @@ class UpdateAppServiceEnvVarInput(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of secret_store_ref
+        if self.secret_store_ref:
+            _dict['secretStoreRef'] = self.secret_store_ref.to_dict()
         # set to None if value (nullable) is None
         # and model_fields_set contains the field
         if self.value is None and "value" in self.model_fields_set:
@@ -86,6 +91,11 @@ class UpdateAppServiceEnvVarInput(BaseModel):
         # and model_fields_set contains the field
         if self.build is None and "build" in self.model_fields_set:
             _dict['build'] = None
+
+        # set to None if secret_store_ref (nullable) is None
+        # and model_fields_set contains the field
+        if self.secret_store_ref is None and "secret_store_ref" in self.model_fields_set:
+            _dict['secretStoreRef'] = None
 
         return _dict
 
@@ -102,7 +112,8 @@ class UpdateAppServiceEnvVarInput(BaseModel):
             "value": obj.get("value"),
             "secret": obj.get("secret"),
             "runtime": obj.get("runtime"),
-            "build": obj.get("build")
+            "build": obj.get("build"),
+            "secretStoreRef": SecretStoreRefInput.from_dict(obj["secretStoreRef"]) if obj.get("secretStoreRef") is not None else None
         })
         return _obj
 

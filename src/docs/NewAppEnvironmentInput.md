@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **cluster_id** | **int** |  | [optional] 
 **ci_integration_id** | **int** |  | [optional] 
 **registry_integration_id** | **int** |  | [optional] 
+**secret_store_integration_id** | **int** |  | [optional] 
 **defer_initial_deployment** | **bool** |  | [optional] [default to False]
 **settings** | [**AppEnvironmentSettingsInput**](AppEnvironmentSettingsInput.md) |  | [optional] 
 **access** | [**NewAppEnvironmentAccessInput**](NewAppEnvironmentAccessInput.md) |  | [optional] 

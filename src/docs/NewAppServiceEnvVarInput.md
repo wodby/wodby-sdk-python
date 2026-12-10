@@ -1,5 +1,6 @@
 # NewAppServiceEnvVarInput
 
+Pass either value or secretStoreRef.
 
 ## Properties
 
@@ -8,10 +9,11 @@ Name | Type | Description | Notes
 **workload** | **str** |  | [optional] 
 **container** | **str** |  | [optional] 
 **name** | **str** |  | 
-**value** | **str** |  | 
+**value** | **str** |  | [optional] 
 **secret** | **bool** |  | 
 **runtime** | **bool** |  | [optional] 
 **build** | **bool** |  | [optional] 
+**secret_store_ref** | [**SecretStoreRefInput**](SecretStoreRefInput.md) |  | [optional] 
 
 ## Example
 

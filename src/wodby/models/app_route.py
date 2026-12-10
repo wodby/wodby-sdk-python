@@ -20,6 +20,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from wodby.models.app_route_uptime_check import AppRouteUptimeCheck
 from wodby.models.cert import Cert
 from typing import Optional, Set
 from typing_extensions import Self
@@ -41,6 +42,7 @@ class AppRoute(BaseModel):
     attachment_status: StrictStr = Field(alias="attachmentStatus")
     attachment_checked_at: Optional[datetime] = Field(default=None, alias="attachmentCheckedAt")
     attachment_error: Optional[StrictStr] = Field(default=None, alias="attachmentError")
+    uptime_check: Optional[AppRouteUptimeCheck] = Field(default=None, description="The uptime check of this route's domain, shared by all routes of the domain. Null when the domain can't be checked, which covers routes Wodby manages, wildcard domains and routes behind App Access.", alias="uptimeCheck")
     disabled: StrictBool
     main: StrictBool
     primary: StrictBool
@@ -53,7 +55,7 @@ class AppRoute(BaseModel):
     created_at: datetime = Field(alias="createdAt")
     updated_at: datetime = Field(alias="updatedAt")
     last_synced_at: Optional[datetime] = Field(default=None, alias="lastSyncedAt")
-    __properties: ClassVar[List[str]] = ["id", "host", "path", "pathType", "action", "redirectScheme", "redirectHost", "redirectPath", "redirectStatusCode", "status", "attachmentStatus", "attachmentCheckedAt", "attachmentError", "disabled", "main", "primary", "private", "technical", "appInstanceId", "appServiceId", "portId", "cert", "createdAt", "updatedAt", "lastSyncedAt"]
+    __properties: ClassVar[List[str]] = ["id", "host", "path", "pathType", "action", "redirectScheme", "redirectHost", "redirectPath", "redirectStatusCode", "status", "attachmentStatus", "attachmentCheckedAt", "attachmentError", "uptimeCheck", "disabled", "main", "primary", "private", "technical", "appInstanceId", "appServiceId", "portId", "cert", "createdAt", "updatedAt", "lastSyncedAt"]
 
     @field_validator('attachment_status')
     def attachment_status_validate_enum(cls, value):
@@ -103,6 +105,9 @@ class AppRoute(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of uptime_check
+        if self.uptime_check:
+            _dict['uptimeCheck'] = self.uptime_check.to_dict()
         # override the default output from pydantic by calling `to_dict()` of cert
         if self.cert:
             _dict['cert'] = self.cert.to_dict()
@@ -135,6 +140,11 @@ class AppRoute(BaseModel):
         # and model_fields_set contains the field
         if self.attachment_error is None and "attachment_error" in self.model_fields_set:
             _dict['attachmentError'] = None
+
+        # set to None if uptime_check (nullable) is None
+        # and model_fields_set contains the field
+        if self.uptime_check is None and "uptime_check" in self.model_fields_set:
+            _dict['uptimeCheck'] = None
 
         # set to None if cert (nullable) is None
         # and model_fields_set contains the field
@@ -171,6 +181,7 @@ class AppRoute(BaseModel):
             "attachmentStatus": obj.get("attachmentStatus"),
             "attachmentCheckedAt": obj.get("attachmentCheckedAt"),
             "attachmentError": obj.get("attachmentError"),
+            "uptimeCheck": AppRouteUptimeCheck.from_dict(obj["uptimeCheck"]) if obj.get("uptimeCheck") is not None else None,
             "disabled": obj.get("disabled"),
             "main": obj.get("main"),
             "primary": obj.get("primary"),

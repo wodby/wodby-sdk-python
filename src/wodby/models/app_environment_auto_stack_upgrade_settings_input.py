@@ -19,7 +19,9 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from wodby.models.app_environment_stack_upgrade_settings_input import AppEnvironmentStackUpgradeSettingsInput
+from wodby.models.app_stack_auto_upgrade_rollout import AppStackAutoUpgradeRollout
 from wodby.models.automation_time_window_input import AutomationTimeWindowInput
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,7 +33,10 @@ class AppEnvironmentAutoStackUpgradeSettingsInput(BaseModel):
     enabled: StrictBool
     upgrade_settings: Optional[AppEnvironmentStackUpgradeSettingsInput] = Field(default=None, alias="upgradeSettings")
     time_window: Optional[AutomationTimeWindowInput] = Field(default=None, alias="timeWindow")
-    __properties: ClassVar[List[str]] = ["enabled", "upgradeSettings", "timeWindow"]
+    rollout: Optional[AppStackAutoUpgradeRollout] = None
+    max_deferral_days: Optional[Annotated[int, Field(le=30, strict=True, ge=1)]] = Field(default=None, description="Omitted keeps the current value, 7 by default.", alias="maxDeferralDays")
+    rebuild: Optional[StrictBool] = Field(default=None, description="Omitted keeps the current choice, true by default.")
+    __properties: ClassVar[List[str]] = ["enabled", "upgradeSettings", "timeWindow", "rollout", "maxDeferralDays", "rebuild"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,7 +97,10 @@ class AppEnvironmentAutoStackUpgradeSettingsInput(BaseModel):
         _obj = cls.model_validate({
             "enabled": obj.get("enabled"),
             "upgradeSettings": AppEnvironmentStackUpgradeSettingsInput.from_dict(obj["upgradeSettings"]) if obj.get("upgradeSettings") is not None else None,
-            "timeWindow": AutomationTimeWindowInput.from_dict(obj["timeWindow"]) if obj.get("timeWindow") is not None else None
+            "timeWindow": AutomationTimeWindowInput.from_dict(obj["timeWindow"]) if obj.get("timeWindow") is not None else None,
+            "rollout": obj.get("rollout"),
+            "maxDeferralDays": obj.get("maxDeferralDays"),
+            "rebuild": obj.get("rebuild")
         })
         return _obj
 

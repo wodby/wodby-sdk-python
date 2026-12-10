@@ -39,7 +39,8 @@ class OrgCapabilities(BaseModel):
     wodby_cloud: StrictBool = Field(alias="wodbyCloud")
     vulnerability_scanning: StrictBool = Field(description="Whether the organization's plan includes vulnerability scanning of deployed builds.", alias="vulnerabilityScanning")
     preview_environments: StrictBool = Field(description="Whether the organization's plan includes pull request preview environments.", alias="previewEnvironments")
-    __properties: ClassVar[List[str]] = ["customDomains", "autoBackups", "users", "projects", "cronSchedules", "autoscale", "appInstancePause", "webShell", "appAccess", "orgSSO", "wodbyCloud", "vulnerabilityScanning", "previewEnvironments"]
+    uptime_checks: StrictBool = Field(description="Whether the organization's plan includes uptime checks of custom domains.", alias="uptimeChecks")
+    __properties: ClassVar[List[str]] = ["customDomains", "autoBackups", "users", "projects", "cronSchedules", "autoscale", "appInstancePause", "webShell", "appAccess", "orgSSO", "wodbyCloud", "vulnerabilityScanning", "previewEnvironments", "uptimeChecks"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -104,7 +105,8 @@ class OrgCapabilities(BaseModel):
             "orgSSO": obj.get("orgSSO"),
             "wodbyCloud": obj.get("wodbyCloud"),
             "vulnerabilityScanning": obj.get("vulnerabilityScanning"),
-            "previewEnvironments": obj.get("previewEnvironments")
+            "previewEnvironments": obj.get("previewEnvironments"),
+            "uptimeChecks": obj.get("uptimeChecks")
         })
         return _obj
 

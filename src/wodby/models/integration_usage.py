@@ -46,8 +46,8 @@ class IntegrationUsage(BaseModel):
     @field_validator('kind')
     def kind_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['application_access', 'application_access_cleanup', 'app_service_integration', 'app_service_ci', 'stack_service_integration', 'stack_service_build_source', 'service_registry', 'organization_ci', 'organization_registry', 'app_environment_ci', 'app_environment_registry', 'backup_storage', 'app_build_ci', 'app_build_registry', 'git_repository', 'cluster_provider', 'database_provider', 'backup_preset_storage']):
-            raise ValueError("must be one of enum values ('application_access', 'application_access_cleanup', 'app_service_integration', 'app_service_ci', 'stack_service_integration', 'stack_service_build_source', 'service_registry', 'organization_ci', 'organization_registry', 'app_environment_ci', 'app_environment_registry', 'backup_storage', 'app_build_ci', 'app_build_registry', 'git_repository', 'cluster_provider', 'database_provider', 'backup_preset_storage')")
+        if value not in set(['application_access', 'application_access_cleanup', 'app_service_integration', 'app_service_ci', 'stack_service_integration', 'stack_service_build_source', 'service_registry', 'organization_ci', 'organization_registry', 'app_environment_ci', 'app_environment_registry', 'app_environment_secret_store', 'backup_storage', 'app_build_ci', 'app_build_registry', 'git_repository', 'cluster_provider', 'database_provider', 'backup_preset_storage']):
+            raise ValueError("must be one of enum values ('application_access', 'application_access_cleanup', 'app_service_integration', 'app_service_ci', 'stack_service_integration', 'stack_service_build_source', 'service_registry', 'organization_ci', 'organization_registry', 'app_environment_ci', 'app_environment_registry', 'app_environment_secret_store', 'backup_storage', 'app_build_ci', 'app_build_registry', 'git_repository', 'cluster_provider', 'database_provider', 'backup_preset_storage')")
         return value
 
     model_config = ConfigDict(

@@ -47,13 +47,14 @@ class NewAppInput(BaseModel):
     cluster_id: Optional[StrictInt] = Field(default=None, alias="clusterId")
     ci_integration_id: Optional[StrictInt] = Field(default=None, description="Omit or use null to inherit the organization default, use 0 for the built-in CI service, or use an accessible CI integration ID. A project-owned integration must be shared with the app's project.", alias="ciIntegrationId")
     registry_integration_id: Optional[StrictInt] = Field(default=None, description="Omit or use null to inherit the organization default, use 0 for the built-in registry, or use an accessible registry integration ID. A project-owned integration must be shared with the app's project.", alias="registryIntegrationId")
+    secret_store_integration_id: Optional[StrictInt] = Field(default=None, description="Omit, use null or 0 to keep all secrets in Wodby, or use an accessible secret store integration ID. A project-owned integration must be shared with the app's project.", alias="secretStoreIntegrationId")
     defer_initial_deployment: Optional[StrictBool] = Field(default=False, description="Defers the automatic initial build and deployment while preserving app environment initialization. Intended for automation that configures the environment before explicitly starting its first build.", alias="deferInitialDeployment")
     settings: Optional[AppEnvironmentSettingsInput] = None
     access: Optional[NewAppEnvironmentAccessInput] = None
     basic_auth: Optional[StrictBool] = Field(default=None, description="Protect the whole new environment with basic auth, by default with the username wodby and a generated password revealed in Wodby. Cannot be combined with access (Private App Access).", alias="basicAuth")
     basic_auth_username: Optional[StrictStr] = Field(default=None, description="Username of the environment's basic auth. Requires basicAuth. Defaults to wodby.", alias="basicAuthUsername")
     basic_auth_password: Optional[SecretStr] = Field(default=None, description="Password of the environment's basic auth. Requires basicAuth. Omit to let Wodby generate one.", alias="basicAuthPassword")
-    __properties: ClassVar[List[str]] = ["executionMode", "workspace", "orgId", "name", "title", "environmentName", "environmentTitle", "environmentType", "domain", "projectId", "stackRevId", "services", "serviceOverrides", "clusterId", "ciIntegrationId", "registryIntegrationId", "deferInitialDeployment", "settings", "access", "basicAuth", "basicAuthUsername", "basicAuthPassword"]
+    __properties: ClassVar[List[str]] = ["executionMode", "workspace", "orgId", "name", "title", "environmentName", "environmentTitle", "environmentType", "domain", "projectId", "stackRevId", "services", "serviceOverrides", "clusterId", "ciIntegrationId", "registryIntegrationId", "secretStoreIntegrationId", "deferInitialDeployment", "settings", "access", "basicAuth", "basicAuthUsername", "basicAuthPassword"]
 
     @field_validator('execution_mode')
     def execution_mode_validate_enum(cls, value):
@@ -154,6 +155,11 @@ class NewAppInput(BaseModel):
         if self.registry_integration_id is None and "registry_integration_id" in self.model_fields_set:
             _dict['registryIntegrationId'] = None
 
+        # set to None if secret_store_integration_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.secret_store_integration_id is None and "secret_store_integration_id" in self.model_fields_set:
+            _dict['secretStoreIntegrationId'] = None
+
         return _dict
 
     @classmethod
@@ -182,6 +188,7 @@ class NewAppInput(BaseModel):
             "clusterId": obj.get("clusterId"),
             "ciIntegrationId": obj.get("ciIntegrationId"),
             "registryIntegrationId": obj.get("registryIntegrationId"),
+            "secretStoreIntegrationId": obj.get("secretStoreIntegrationId"),
             "deferInitialDeployment": obj.get("deferInitialDeployment") if obj.get("deferInitialDeployment") is not None else False,
             "settings": AppEnvironmentSettingsInput.from_dict(obj["settings"]) if obj.get("settings") is not None else None,
             "access": NewAppEnvironmentAccessInput.from_dict(obj["access"]) if obj.get("access") is not None else None,

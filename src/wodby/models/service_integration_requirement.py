@@ -41,8 +41,8 @@ class ServiceIntegrationRequirement(BaseModel):
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['GIT', 'STORAGE', 'KUBERNETES', 'DB', 'VARIABLE', 'REGISTRY', 'NFS', 'CI', 'SMTP', 'APPLICATION_ACCESS', 'VPN']):
-            raise ValueError("must be one of enum values ('GIT', 'STORAGE', 'KUBERNETES', 'DB', 'VARIABLE', 'REGISTRY', 'NFS', 'CI', 'SMTP', 'APPLICATION_ACCESS', 'VPN')")
+        if value not in set(['GIT', 'STORAGE', 'KUBERNETES', 'DB', 'VARIABLE', 'REGISTRY', 'NFS', 'CI', 'SMTP', 'APPLICATION_ACCESS', 'VPN', 'SECRET_STORE']):
+            raise ValueError("must be one of enum values ('GIT', 'STORAGE', 'KUBERNETES', 'DB', 'VARIABLE', 'REGISTRY', 'NFS', 'CI', 'SMTP', 'APPLICATION_ACCESS', 'VPN', 'SECRET_STORE')")
         return value
 
     model_config = ConfigDict(

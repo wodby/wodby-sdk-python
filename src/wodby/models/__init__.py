@@ -67,6 +67,8 @@ from wodby.models.app_environment_migration_operation_result import AppEnvironme
 from wodby.models.app_environment_migration_volume_input import AppEnvironmentMigrationVolumeInput
 from wodby.models.app_environment_permissions import AppEnvironmentPermissions
 from wodby.models.app_environment_preview import AppEnvironmentPreview
+from wodby.models.app_environment_secret_store import AppEnvironmentSecretStore
+from wodby.models.app_environment_secret_store_input import AppEnvironmentSecretStoreInput
 from wodby.models.app_environment_settings import AppEnvironmentSettings
 from wodby.models.app_environment_settings_input import AppEnvironmentSettingsInput
 from wodby.models.app_environment_stack_reconciliation_input import AppEnvironmentStackReconciliationInput
@@ -92,6 +94,8 @@ from wodby.models.app_route_setting_name import AppRouteSettingName
 from wodby.models.app_route_setting_source import AppRouteSettingSource
 from wodby.models.app_route_settings_input import AppRouteSettingsInput
 from wodby.models.app_route_tls_input import AppRouteTLSInput
+from wodby.models.app_route_uptime_check import AppRouteUptimeCheck
+from wodby.models.app_route_uptime_check_input import AppRouteUptimeCheckInput
 from wodby.models.app_service import AppService
 from wodby.models.app_service_annotation import AppServiceAnnotation
 from wodby.models.app_service_annotation_source import AppServiceAnnotationSource
@@ -138,6 +142,7 @@ from wodby.models.app_service_volume_storage_class_state import AppServiceVolume
 from wodby.models.app_service_workspace_mount import AppServiceWorkspaceMount
 from wodby.models.app_settings import AppSettings
 from wodby.models.app_settings_input import AppSettingsInput
+from wodby.models.app_stack_auto_upgrade_rollout import AppStackAutoUpgradeRollout
 from wodby.models.app_vulnerability_ignore import AppVulnerabilityIgnore
 from wodby.models.app_vulnerability_ignore_input import AppVulnerabilityIgnoreInput
 from wodby.models.automation_time_window import AutomationTimeWindow
@@ -350,6 +355,8 @@ from wodby.models.resources_input import ResourcesInput
 from wodby.models.scalability_input import ScalabilityInput
 from wodby.models.scale_cluster_input import ScaleClusterInput
 from wodby.models.search_integrations_input import SearchIntegrationsInput
+from wodby.models.secret_store_ref import SecretStoreRef
+from wodby.models.secret_store_ref_input import SecretStoreRefInput
 from wodby.models.service import Service
 from wodby.models.service_auto_base_revision_update_settings import ServiceAutoBaseRevisionUpdateSettings
 from wodby.models.service_auto_base_revision_update_settings_input import ServiceAutoBaseRevisionUpdateSettingsInput
@@ -474,6 +481,8 @@ from wodby.models.update_stack_service_token_input import UpdateStackServiceToke
 from wodby.models.update_stack_token_input import UpdateStackTokenInput
 from wodby.models.update_title_request import UpdateTitleRequest
 from wodby.models.upgrade_integration_provider_revision_input import UpgradeIntegrationProviderRevisionInput
+from wodby.models.uptime_check import UptimeCheck
+from wodby.models.uptime_check_overview import UptimeCheckOverview
 from wodby.models.user import User
 from wodby.models.validate_app_access_hostname_input import ValidateAppAccessHostnameInput
 from wodby.models.validation_result import ValidationResult

@@ -1,5 +1,6 @@
 # AppRouteSettingName
 
+ORIGIN_ACCESS is any (default) or cloudflare. It applies to the whole domain, so every path must use the same value. cloudflare makes the domain accept HTTPS only from Cloudflare with Authenticated Origin Pulls and requires HTTPS_REDIRECT true.
 
 ## Enum
 
@@ -22,6 +23,8 @@
 * `RATE_LIMIT_PER_IP` (value: `'RATE_LIMIT_PER_IP'`)
 
 * `RATE_LIMIT_TOTAL` (value: `'RATE_LIMIT_TOTAL'`)
+
+* `ORIGIN_ACCESS` (value: `'ORIGIN_ACCESS'`)
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -1,5 +1,6 @@
 # UpdateAppServiceEnvVarInput
 
+Pass value to give the variable its own value, or secretStoreRef to make it read from the app environment's secret store, not both.
 
 ## Properties
 
@@ -9,6 +10,7 @@ Name | Type | Description | Notes
 **secret** | **bool** |  | 
 **runtime** | **bool** |  | [optional] 
 **build** | **bool** |  | [optional] 
+**secret_store_ref** | [**SecretStoreRefInput**](SecretStoreRefInput.md) |  | [optional] 
 
 ## Example
 
