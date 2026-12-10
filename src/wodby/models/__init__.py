@@ -482,6 +482,8 @@ from wodby.models.update_stack_token_input import UpdateStackTokenInput
 from wodby.models.update_title_request import UpdateTitleRequest
 from wodby.models.upgrade_integration_provider_revision_input import UpgradeIntegrationProviderRevisionInput
 from wodby.models.uptime_check import UptimeCheck
+from wodby.models.uptime_check_detail import UptimeCheckDetail
+from wodby.models.uptime_check_incident import UptimeCheckIncident
 from wodby.models.uptime_check_overview import UptimeCheckOverview
 from wodby.models.user import User
 from wodby.models.validate_app_access_hostname_input import ValidateAppAccessHostnameInput

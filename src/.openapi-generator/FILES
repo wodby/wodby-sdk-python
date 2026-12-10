@@ -503,6 +503,8 @@ docs/UpdateStackTokenInput.md
 docs/UpdateTitleRequest.md
 docs/UpgradeIntegrationProviderRevisionInput.md
 docs/UptimeCheck.md
+docs/UptimeCheckDetail.md
+docs/UptimeCheckIncident.md
 docs/UptimeCheckOverview.md
 docs/User.md
 docs/UserApi.md
@@ -527,6 +529,8 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_uptime_check_detail.py
+test/test_uptime_check_incident.py
 tox.ini
 wodby/__init__.py
 wodby/api/__init__.py
@@ -1035,6 +1039,8 @@ wodby/models/update_stack_token_input.py
 wodby/models/update_title_request.py
 wodby/models/upgrade_integration_provider_revision_input.py
 wodby/models/uptime_check.py
+wodby/models/uptime_check_detail.py
+wodby/models/uptime_check_incident.py
 wodby/models/uptime_check_overview.py
 wodby/models/url_response.py
 wodby/models/user.py

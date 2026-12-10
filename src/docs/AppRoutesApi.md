@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**delete_app_route**](AppRoutesApi.md#delete_app_route) | **DELETE** /app-routes/{id} | Delete app route
 [**delete_app_route_setting**](AppRoutesApi.md#delete_app_route_setting) | **DELETE** /app-routes/{id}/settings/{name} | Delete app route setting
 [**get_app_route**](AppRoutesApi.md#get_app_route) | **GET** /app-routes/{id} | Get app route
+[**get_uptime_check**](AppRoutesApi.md#get_uptime_check) | **GET** /uptime-checks/{id} | Get an uptime check
 [**list_app_environment_route_settings**](AppRoutesApi.md#list_app_environment_route_settings) | **GET** /app-environments/route-settings/{id} | List app environment default route settings
 [**list_app_route_settings**](AppRoutesApi.md#list_app_route_settings) | **GET** /app-routes/{id}/settings | List app route settings
 [**list_app_routes**](AppRoutesApi.md#list_app_routes) | **GET** /app-routes | List app routes
@@ -427,6 +428,87 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | App route |  -  |
+**4XX** | Error response |  -  |
+**0** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_uptime_check**
+> UptimeCheckDetail get_uptime_check(id)
+
+Get an uptime check
+
+Returns one uptime check of a custom domain with its outages of the last 30 days, newest first. Like the list, it needs organization-wide view access, and the check's app environment must be one the caller can view. Change its settings through the update endpoint of its route.
+
+### Example
+
+* Api Key Authentication (apiKeyHeader):
+
+```python
+import wodby
+from wodby.models.uptime_check_detail import UptimeCheckDetail
+from wodby.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wodby.Configuration(
+    host = "/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiKeyHeader
+configuration.api_key['apiKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiKeyHeader'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with wodby.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wodby.AppRoutesApi(api_client)
+    id = 56 # int | 
+
+    try:
+        # Get an uptime check
+        api_response = api_instance.get_uptime_check(id)
+        print("The response of AppRoutesApi->get_uptime_check:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AppRoutesApi->get_uptime_check: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**|  | 
+
+### Return type
+
+[**UptimeCheckDetail**](UptimeCheckDetail.md)
+
+### Authorization
+
+[apiKeyHeader](../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Uptime check |  -  |
 **4XX** | Error response |  -  |
 **0** | Error response |  -  |
 
