@@ -527,15 +527,6 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_app_environment_secret_store.py
-test/test_app_environment_secret_store_input.py
-test/test_app_route_uptime_check.py
-test/test_app_route_uptime_check_input.py
-test/test_app_stack_auto_upgrade_rollout.py
-test/test_secret_store_ref.py
-test/test_secret_store_ref_input.py
-test/test_uptime_check.py
-test/test_uptime_check_overview.py
 tox.ini
 wodby/__init__.py
 wodby/api/__init__.py
