@@ -394,13 +394,19 @@ Class | Method | HTTP request | Description
 *OrgMembershipsApi* | [**update_org_membership_teams**](docs/OrgMembershipsApi.md#update_org_membership_teams) | **PUT** /org-memberships/{id}/teams | Set organization member teams
 *OrgSsoApi* | [**get_org_sso_provider**](docs/OrgSsoApi.md#get_org_sso_provider) | **GET** /org-sso-providers/{id} | Get organization SSO provider
 *OrgSsoApi* | [**list_org_sso_providers**](docs/OrgSsoApi.md#list_org_sso_providers) | **GET** /org-sso-providers | List organization SSO providers
+*OrgsApi* | [**create_alert_destination**](docs/OrgsApi.md#create_alert_destination) | **POST** /alert-destinations | Create alert destination
+*OrgsApi* | [**delete_alert_destination**](docs/OrgsApi.md#delete_alert_destination) | **DELETE** /alert-destinations/{id} | Delete alert destination
 *OrgsApi* | [**export_org_usage_csv**](docs/OrgsApi.md#export_org_usage_csv) | **GET** /orgs/{id}/usage/csv | Export org usage by project as CSV
+*OrgsApi* | [**get_alert_recipients**](docs/OrgsApi.md#get_alert_recipients) | **GET** /alert-recipients | Get alert recipients
 *OrgsApi* | [**get_org**](docs/OrgsApi.md#get_org) | **GET** /orgs/{id} | Get org
 *OrgsApi* | [**get_org_subscription**](docs/OrgsApi.md#get_org_subscription) | **GET** /orgs/{id}/subscription | Get org subscription
 *OrgsApi* | [**get_org_usage**](docs/OrgsApi.md#get_org_usage) | **GET** /orgs/{id}/usage | Get org usage by project
+*OrgsApi* | [**list_alert_destinations**](docs/OrgsApi.md#list_alert_destinations) | **GET** /alert-destinations | List alert destinations
 *OrgsApi* | [**list_org_usage_periods**](docs/OrgsApi.md#list_org_usage_periods) | **GET** /orgs/{id}/usage/periods | List org usage periods
 *OrgsApi* | [**list_orgs**](docs/OrgsApi.md#list_orgs) | **GET** /orgs | List orgs
 *OrgsApi* | [**preflight_app_service_capacity**](docs/OrgsApi.md#preflight_app_service_capacity) | **POST** /orgs/{id}/actions/preflight-app-service-capacity | Preflight app-service capacity
+*OrgsApi* | [**resend_alert_destination_confirmation**](docs/OrgsApi.md#resend_alert_destination_confirmation) | **POST** /alert-destinations/{id}/actions/resend-confirmation | Resend alert destination confirmation
+*OrgsApi* | [**set_alert_recipients**](docs/OrgsApi.md#set_alert_recipients) | **PUT** /alert-recipients | Set alert recipients
 *OrgsApi* | [**update_org**](docs/OrgsApi.md#update_org) | **PUT** /orgs/{id} | Update org
 *OrgsApi* | [**update_org_settings**](docs/OrgsApi.md#update_org_settings) | **PUT** /orgs/{id}/settings | Update organization settings
 *ProjectMembershipsApi* | [**create_project_memberships**](docs/ProjectMembershipsApi.md#create_project_memberships) | **POST** /project-memberships | Add project members
@@ -556,6 +562,10 @@ Class | Method | HTTP request | Description
  - [AgentChatMessage](docs/AgentChatMessage.md)
  - [AgentChatMessageRequest](docs/AgentChatMessageRequest.md)
  - [AgentChatToolTarget](docs/AgentChatToolTarget.md)
+ - [AlertDestination](docs/AlertDestination.md)
+ - [AlertDestinationInput](docs/AlertDestinationInput.md)
+ - [AlertRecipients](docs/AlertRecipients.md)
+ - [AlertRecipientsInput](docs/AlertRecipientsInput.md)
  - [App](docs/App.md)
  - [AppAccess](docs/AppAccess.md)
  - [AppAccessCleanup](docs/AppAccessCleanup.md)

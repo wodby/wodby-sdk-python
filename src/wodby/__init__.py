@@ -73,6 +73,10 @@ from wodby.models.agent_chat_detail import AgentChatDetail
 from wodby.models.agent_chat_message import AgentChatMessage
 from wodby.models.agent_chat_message_request import AgentChatMessageRequest
 from wodby.models.agent_chat_tool_target import AgentChatToolTarget
+from wodby.models.alert_destination import AlertDestination
+from wodby.models.alert_destination_input import AlertDestinationInput
+from wodby.models.alert_recipients import AlertRecipients
+from wodby.models.alert_recipients_input import AlertRecipientsInput
 from wodby.models.app import App
 from wodby.models.app_access import AppAccess
 from wodby.models.app_access_cleanup import AppAccessCleanup

@@ -14,6 +14,10 @@ docs/AgentChatMessage.md
 docs/AgentChatMessageRequest.md
 docs/AgentChatToolTarget.md
 docs/AgentChatsApi.md
+docs/AlertDestination.md
+docs/AlertDestinationInput.md
+docs/AlertRecipients.md
+docs/AlertRecipientsInput.md
 docs/App.md
 docs/AppAccess.md
 docs/AppAccessCleanup.md
@@ -529,8 +533,10 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_uptime_check_detail.py
-test/test_uptime_check_incident.py
+test/test_alert_destination.py
+test/test_alert_destination_input.py
+test/test_alert_recipients.py
+test/test_alert_recipients_input.py
 tox.ini
 wodby/__init__.py
 wodby/api/__init__.py
@@ -582,6 +588,10 @@ wodby/models/agent_chat_detail.py
 wodby/models/agent_chat_message.py
 wodby/models/agent_chat_message_request.py
 wodby/models/agent_chat_tool_target.py
+wodby/models/alert_destination.py
+wodby/models/alert_destination_input.py
+wodby/models/alert_recipients.py
+wodby/models/alert_recipients_input.py
 wodby/models/app.py
 wodby/models/app_access.py
 wodby/models/app_access_cleanup.py
